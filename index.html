@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VizCheck | Read a chart. Make a clearer one.</title>
+  <meta name="description" content="Which years does a headline compare? Check the figures for Swiss births, then try different labels and highlights in VizCheck’s interactive example.">
+  <link rel="canonical" href="https://vizcheck.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VizCheck">
+  <meta property="og:url" content="https://vizcheck.org/">
+  <meta property="og:title" content="VizCheck | Read a chart. Make a clearer one.">
+  <meta property="og:description" content="Which years does a headline compare? Check the numbers behind a claim about Swiss births, then try different ways to show the same data.">
+  <meta property="og:image" content="https://vizcheck.org/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VizCheck: Read a chart. Make a clearer one. Six bars highlight the 2021 and 2024 birth counts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VizCheck | Read a chart. Make a clearer one.">
+  <meta name="twitter:description" content="Which years does a headline compare? Check the numbers behind a claim about Swiss births, then try different ways to show the same data.">
+  <meta name="twitter:image" content="https://vizcheck.org/preview.png">
+  <meta name="twitter:image:alt" content="VizCheck: Read a chart. Make a clearer one. Six bars highlight the 2021 and 2024 birth counts.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" type="image/png" sizes="32x32" href="mark.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="journal-grid">
+  <div class="wrap bar">
+    <a href="#top" aria-label="VizCheck home">
+      <img class="logo" src="vizcheck-336.webp" srcset="vizcheck-336.webp 336w, vizcheck.webp 672w"
+           sizes="(max-width: 365px) 98px, (max-width: 540px) 112px, (max-width: 860px) 132px, 152px"
+           alt="VizCheck" width="336" height="96">
+    </a>
+    <nav aria-label="Main">
+      <button type="button" aria-controls="about-project" aria-expanded="false" hidden>About</button>
+      <noscript><a href="#services">About</a></noscript>
+      <a href="#contact">Get in touch</a>
+    </nav>
+  </div>
+  <section class="wrap panel" id="about-project" hidden>
+    <h2>Behind VizCheck</h2>
+    <div>
+      <p>VizCheck is an independent research project by Giuseppe Gruttad’Auria, inspired by his doctoral work on how people interpret charts. The interactive example on this page illustrates one task from the working prototype.</p>
+      <div class="links"><a href="#example">Try the example</a><a href="#services">Inside VizCheck</a><a href="#research">Research</a><a href="#next">What comes next</a></div>
+    </div>
+  </section>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="intro">
+  <div class="pitch">
+    <p class="tag">Interactive example</p>
+    <h1 id="intro">Read a chart.<br><em>Make a clearer one.</em></h1>
+    <p class="lead">Check the numbers behind a headline. Then see how a different design can make the comparison clearer.</p>
+    <div class="story">
+      <h2 id="example" tabindex="-1">“Swiss births fell by 12.7%.”<br><em>Since when?</em></h2>
+      <div class="compare" role="group" aria-label="Compare births in 2024 with a starting year" hidden>
+        <span>Compare 2024 with</span>
+        <button type="button" data-year="2021" aria-pressed="true" aria-controls="chart">2021</button>
+        <button type="button" data-year="2023" aria-pressed="false" aria-controls="chart">2023</button>
+      </div>
+      <p id="quick-result" aria-hidden="true"></p>
+    </div>
+  </div>
+  <figure id="chart" aria-labelledby="series">
+    <div class="sheet journal-grid">
+      <div class="toggle" role="group" aria-label="Example view" hidden>
+        <button type="button" id="explore" aria-pressed="true">Explore</button>
+        <button type="button" id="studio" aria-pressed="false">Studio</button>
+      </div>
+      <h2 id="series">Live births in Switzerland</h2>
+      <div class="columns">
+        <div><b>2019</b> <span>86,172</span></div>
+        <div><b>2020</b> <span>85,914</span></div>
+        <div><b>2021</b> <span>89,644</span></div>
+        <div><b>2022</b> <span>82,371</span></div>
+        <div><b>2023</b> <span>80,024</span></div>
+        <div><b>2024</b> <span>78,256</span></div>
+      </div>
+      <div class="readout" aria-hidden="true" hidden><span></span><span></span></div>
+    </div>
+    <div class="insight">
+      <div id="comparison">
+        <div role="status" aria-atomic="true">
+          <h3 id="question">12.7% fewer births</h3>
+          <p id="answer">From 2021 to 2024, births fell by 11,388. That’s the comparison behind the headline.</p>
+        </div>
+        <details id="reason">
+          <summary>Check the numbers</summary>
+          <div id="math">
+            <p>89,644 − 78,256 = 11,388 fewer births</p>
+            <p>11,388 ÷ 89,644 × 100 ≈ 12.7%</p>
+          </div>
+        </details>
+      </div>
+      <div id="design-tools" hidden>
+        <h3>Which years stand out?</h3>
+        <div id="options">
+          <label><input type="checkbox" id="highlight" checked>Highlight years</label>
+          <label><input type="checkbox" id="labels" checked>Show values</label>
+        </div>
+        <p id="prompt" role="status" aria-atomic="true"></p>
+      </div>
+      <noscript><p>Compared with 2023, the drop was 1,768 births, or 2.2%.</p></noscript>
+    </div>
+    <figcaption>Source: Swiss Federal Statistical Office, <a href="https://dam-api.bfs.admin.ch/hub/api/dam/assets/36649216/master#page=4" target="_blank" rel="noopener noreferrer">BEVNAT (2019–2024)<span class="sr-only">, Table T1, PDF in French (opens in a new tab)</span></a></figcaption>
+  </figure>
+</section>
+<section id="services" class="band" aria-labelledby="tools-title">
+ <div class="wrap" id="inside">
+  <p class="tag">Inside VizCheck</p>
+  <div class="split intro">
+   <h2 id="tools-title">One chart, <em>two questions.</em></h2>
+   <p>This example introduces Explore and Studio, two tools in the working prototype.</p>
+  </div>
+  <div class="pair">
+   <article>
+    <div class="audience"><h3>Explore</h3><span>For readers</span></div>
+    <h4>Where does 12.7% come from?</h4>
+    <p>Explore helps you trace a claim back to the numbers in a chart. Here, both comparisons end in 2024. Only the starting year changes.</p>
+    <div class="proof journal-grid">
+     <p>Fall in live births in Switzerland</p>
+     <dl class="amounts">
+      <div><dt>2021 to 2024</dt><dd>12.7%</dd></div>
+      <div><dt>2023 to 2024</dt><dd>2.2%</dd></div>
+     </dl>
+    </div>
+    <details name="screenshots">
+     <summary><span><span class="show">View</span><span class="hide">Hide</span> Explore screenshot</span></summary>
+     <figure>
+      <button type="button" hidden class="shot" data-screen="explore" aria-haspopup="dialog">
+       <img src="explore.png" loading="lazy" width="1280" height="720" alt="Explore selects the two bars for 2021 and 2024 and shows how it calculated a decline of 12.7%.">
+       <span class="shot-action">Read Explore detail <span aria-hidden="true">↗</span></span>
+      </button>
+      <noscript><a href="explore.png">Open Explore screenshot at full size</a></noscript>
+      <figcaption><strong>Explore, earlier prototype.</strong> Switzerland recorded 11,388 fewer live births in 2024 than in 2021. Explore uses the 2021 figure to calculate the percentage decrease.</figcaption>
+     </figure>
+    </details>
+   </article>
+   <article>
+    <div class="audience"><h3>Studio</h3><span>For chart creators</span></div>
+    <h4>What would you change?</h4>
+    <p>Studio helps you compare designs before you publish. You could highlight the two years on the chart or name them in the headline.</p>
+    <div class="proof journal-grid">
+     <p>A clearer headline</p>
+     <blockquote>“Live births in Switzerland fell by 12.7% <em>from 2021 to 2024.</em>”</blockquote>
+    </div>
+    <details name="screenshots">
+     <summary><span><span class="show">View</span><span class="hide">Hide</span> Studio screenshot</span></summary>
+     <figure>
+      <button type="button" hidden class="shot" data-screen="studio" aria-haspopup="dialog">
+       <img src="studio.png" loading="lazy" width="1366" height="830" alt="Studio distinguishes the display changes, the research finding and a question to try with a reader.">
+       <span class="shot-action">Read Studio detail <span aria-hidden="true">↗</span></span>
+      </button>
+      <noscript><a href="studio.png">Open Studio screenshot at full size</a></noscript>
+      <figcaption><strong>Studio, earlier prototype.</strong> The author hides the value labels and gridlines. <span id="studio-finding">Across the charts studied, more information was not consistently associated with greater perceived clarity. Studio suggests asking a reader to identify the main comparison.</span></figcaption>
+     </figure>
+    </details>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="research" class="band" aria-labelledby="research-title">
+ <div class="wrap split">
+  <div>
+   <p class="tag">The research</p>
+   <h2 id="research-title">What do readers <em>take away?</em></h2>
+   <p>VizCheck grew out of Giuseppe Gruttad’Auria’s doctoral research at the University of Neuchâtel on how people interpret charts and form beliefs.</p>
+   <a class="textlink" href="https://gruttadauria.com/research.html" target="_blank" rel="noopener noreferrer">Research behind VizCheck <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <div class="prompt">
+   <p>Two people can find a chart easy to read and still compare different years. Instead of asking whether it’s clear, try this:</p>
+   <blockquote>“What changed, and which figures did you compare?”</blockquote>
+  </div>
+ </div>
+</section>
+<section id="next" class="band" aria-labelledby="next-title">
+ <div class="wrap split">
+  <div>
+   <p class="tag">What comes next</p>
+   <h2 id="next-title">Where could VizCheck <em>help?</em></h2>
+   <p>The aim is to test VizCheck on a task familiar to Swiss newsrooms and public institutions: explaining how a figure has changed over time.</p>
+  </div>
+  <div class="aims">
+   <div><h3>Before publication</h3><p>Can VizCheck help editors spot a comparison that readers might misunderstand?</p></div>
+   <div><h3>After publication</h3><p>When does exploring a chart help readers understand it better than a written explanation alone?</p></div>
+  </div>
+ </div>
+</section>
+<section id="contact" class="band" aria-labelledby="contact-title">
+ <!-- Earlier bookmarks lead to the same invitation, never a preselected request. -->
+ <span class="intent" id="request"></span><span class="intent" id="feedback"></span><span class="intent" id="demo"></span><span class="intent" id="partnership"></span><span class="intent" id="ask"></span>
+ <span class="intent" id="test"></span><span class="intent" id="try-explore"></span><span class="intent" id="try-studio"></span><span class="intent" id="try-both"></span>
+ <span class="intent" id="partner-demo"></span><span class="intent" id="walkthrough"></span><span class="intent" id="walkthrough-explore"></span><span class="intent" id="walkthrough-studio"></span>
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <p class="tag">Get in touch</p>
+    <h2 id="contact-title">Which chart did you have to <em>read twice?</em></h2>
+   </div>
+   <div class="invite">
+    <p>Maybe a headline left you guessing. Or a chart you published prompted a question you hadn’t expected.</p>
+    <p>I’d like to hear what was unclear. A short description is enough.</p>
+    <button type="button" class="button" id="start" aria-expanded="false" aria-controls="compose" hidden><span>Start a conversation</span><span aria-hidden="true">↓</span></button>
+    <noscript>
+     <a class="button" href="mailto:contact@vizcheck.org?subject=A%20question%20about%20VizCheck&amp;body=Hello%20Giuseppe%2C">Start a conversation ↗</a>
+     <p>contact@vizcheck.org · <a href="#privacy-notice">Privacy notice</a></p>
+    </noscript>
+   </div>
+  </div>
+  <div class="split" id="compose" hidden>
+   <div>
+    <h3>Write to Giuseppe</h3>
+    <p id="recipient">contact@vizcheck.org</p>
+    <p>Subject: <span id="subject">A question about VizCheck</span></p>
+   </div>
+   <div>
+    <div class="message-label">
+     <label for="message">Your message <span>(optional)</span></label>
+     <span id="remaining"></span>
+    </div>
+    <textarea id="message" rows="3" maxlength="400" autocomplete="off" spellcheck="false" placeholder="What was hard to read or explain, or what would you like to know?" aria-describedby="note-hint remaining"></textarea>
+    <p id="message-status" role="status"></p>
+    <p id="note-hint">Please leave out confidential details. <a class="privacy-link" href="#privacy-notice">Privacy notice</a></p>
+    <div class="actions">
+     <a class="button" id="mail" href="mailto:contact@vizcheck.org">Open email draft <span aria-hidden="true">↗</span></a>
+     <button type="button" id="copy" hidden>Copy draft</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <textarea id="manual" rows="6" aria-label="Draft to copy" readonly hidden></textarea>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap" id="about">
+  <p class="credit"><svg class="monogram" viewBox="-108 -108 216 216" aria-hidden="true" width="28" height="28"><path fill="currentColor" fill-rule="evenodd" d="M0 -100 L6.46447 -100 A3.53553 3.53553 0 0 1 10 -96.46447 C10 -86.46447 11.04627 -79.86226 20.70552 -77.27407 A80 80 0 0 1 40 -69.28203 C52.24745 -62.21096 63.7868 -77.92893 83.7868 -97.92893 A7.07107 7.07107 0 0 1 88.7868 -100 L92.92893 -100 A7.07107 7.07107 0 0 1 97.92893 -97.92893 A7.07107 7.07107 0 0 1 100 -92.92893 L100 -88.7868 A7.07107 7.07107 0 0 1 97.92893 -83.7868 C77.92893 -63.7868 62.21096 -52.24745 69.28203 -40 A80 80 0 0 1 77.27407 -20.70552 C79.86226 -11.04627 86.46447 -10 96.46447 -10 A3.53553 3.53553 0 0 1 100 -6.46447 L100 0 L100 6.46447 A3.53553 3.53553 0 0 1 96.46447 10 C86.46447 10 79.86226 11.04627 77.27407 20.70552 A80 80 0 0 1 69.28203 40 C62.21096 52.24745 77.92893 63.7868 97.92893 83.7868 A7.07107 7.07107 0 0 1 100 88.7868 L100 92.92893 A7.07107 7.07107 0 0 1 97.92893 97.92893 A7.07107 7.07107 0 0 1 92.92893 100 L88.7868 100 A7.07107 7.07107 0 0 1 83.7868 97.92893 C63.7868 77.92893 52.24745 62.21096 40 69.28203 A80 80 0 0 1 20.70552 77.27407 C11.04627 79.86226 10 86.46447 10 96.46447 A3.53553 3.53553 0 0 1 6.46447 100 L0 100 L-6.46447 100 A3.53553 3.53553 0 0 1 -10 96.46447 C-10 86.46447 -11.04627 79.86226 -20.70552 77.27407 A80 80 0 0 1 -40 69.28203 C-52.24745 62.21096 -63.7868 77.92893 -83.7868 97.92893 A7.07107 7.07107 0 0 1 -88.7868 100 L-92.92893 100 A7.07107 7.07107 0 0 1 -97.92893 97.92893 A7.07107 7.07107 0 0 1 -100 92.92893 L-100 88.7868 A7.07107 7.07107 0 0 1 -97.92893 83.7868 C-77.92893 63.7868 -62.21096 52.24745 -69.28203 40 A80 80 0 0 1 -77.27407 20.70552 C-79.86226 11.04627 -86.46447 10 -96.46447 10 A3.53553 3.53553 0 0 1 -100 6.46447 L-100 0 L-100 -6.46447 A3.53553 3.53553 0 0 1 -96.46447 -10 C-86.46447 -10 -79.86226 -11.04627 -77.27407 -20.70552 A80 80 0 0 1 -69.28203 -40 C-62.21096 -52.24745 -77.92893 -63.7868 -97.92893 -83.7868 A7.07107 7.07107 0 0 1 -100 -88.7868 L-100 -92.92893 A7.07107 7.07107 0 0 1 -97.92893 -97.92893 A7.07107 7.07107 0 0 1 -92.92893 -100 L-88.7868 -100 A7.07107 7.07107 0 0 1 -83.7868 -97.92893 C-63.7868 -77.92893 -52.24745 -62.21096 -40 -69.28203 A80 80 0 0 1 -20.70552 -77.27407 C-11.04627 -79.86226 -10 -86.46447 -10 -96.46447 A3.53553 3.53553 0 0 1 -6.46447 -100 L0 -100 Z M40.62902 -51.83185 A65.85786 65.85786 0 1 0 65.63522 -5.41079 A5 5 0 0 0 60.65212 -10 L13.53553 -10 A13.53553 13.53553 0 0 0 0 3.53553 A6.46447 6.46447 0 0 0 6.46447 10 L38.0048 10 A5 5 0 0 1 42.65566 16.83563 A45.85786 45.85786 0 1 1 27.80371 -36.46776 A7.07107 7.07107 0 0 0 37.09091 -37.09091 L41.26674 -41.26674 A7.07107 7.07107 0 0 0 40.62902 -51.83185 Z"/></svg><span>An independent project by <a href="https://gruttadauria.com/" target="_blank" rel="noopener noreferrer" aria-label="Giuseppe Gruttad’Auria’s website (opens in a new tab)">Giuseppe Gruttad’Auria <span aria-hidden="true">↗</span></a></span></p>
+  <div class="footlinks"><span>© 2026 VizCheck</span><a id="privacy" href="#privacy-notice">Privacy notice</a><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog id="viewer" aria-labelledby="view-title">
+  <div class="viewer-bar">
+   <h2 id="view-title">Prototype screenshot</h2>
+   <button type="button" class="close" autofocus>Close preview</button>
+   <div class="image-modes" role="group" aria-label="Screenshot view">
+    <button type="button" id="fit">View full image</button>
+    <button type="button" id="scale" hidden>Actual size</button>
+   </div>
+  </div>
+  <div id="excerpt" hidden>
+   <p class="tag">Screenshot text</p>
+   <div id="explore-text" hidden>
+    <dl>
+     <div><dt>First</dt><dd>2021 · 89,644</dd></div>
+     <div><dt>Second</dt><dd>2024 · 78,256</dd></div>
+    </dl>
+    <p>The chart shows <strong>11,388</strong> fewer live births in 2024 than in 2021. That is <strong>12.7%</strong> lower relative to 2021.</p>
+   </div>
+   <div id="studio-text" hidden>
+    <p><strong>What the study found</strong>Across the study charts, the relationship between “Amount of information” and perceived clarity had no clear direction.</p>
+    <p><strong>Try this with a reader</strong>Ask a reader to point to the main comparison and explain how they found it.</p>
+   </div>
+  </div>
+  <div class="pan" role="region" aria-label="Screenshot"><img id="full" alt=""></div>
+  <p id="view-description"></p>
+</dialog>
+<dialog id="privacy-info" aria-labelledby="privacy-title"></dialog>
+<section id="privacy-notice" aria-labelledby="privacy-title" tabindex="-1">
+  <div class="viewer-bar"><h2 id="privacy-title">Privacy notice</h2><button class="close" type="button">Close</button></div>
+  <div class="privacy-text">
+   <p class="updated">Updated 24 December 2026</p>
+   <p>Giuseppe Gruttad’Auria is responsible for this website. For questions or to request access, correction or deletion of your information, email <a id="privacy-mail" href="mailto:contact@vizcheck.org">contact@vizcheck.org</a>.</p>
+   <h3>Visiting this website</h3>
+   <p>The example runs in your browser. This site has no analytics, advertising, tracking cookies, sign-in or chart uploads. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Pages<span class="sr-only"> (opens in a new tab)</span></a> hosts the site and logs visitors’ IP addresses for security.</p>
+   <h3>Getting in touch</h3>
+   <p>“Open email draft” passes the recipient, subject and message to your email app. “Copy draft” copies them to your clipboard. You decide whether to send the email.</p>
+   <p><a href="https://porkbun.com/legal/agreement/privacy_policy" target="_blank" rel="noopener noreferrer">Porkbun<span class="sr-only"> (opens in a new tab)</span></a> forwards your email to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Gmail<span class="sr-only"> (opens in a new tab)</span></a>. Giuseppe uses your address and message to reply and arrange any meeting you request. A reply may show his Gmail address.</p>
+   <h3>How long messages are kept</h3>
+   <p>Giuseppe deletes routine enquiries within six months of the last exchange. He may keep relevant correspondence longer for an active collaboration or a legal obligation.</p>
+   <h3>Other services</h3>
+   <p>These providers may process data outside Switzerland, including in the United States. Their privacy policies are linked above. Links to the author’s website and research open a separate site.</p>
+   <p>This notice covers the public website and enquiries. An enquiry does not enrol you in research. Any study will have its own information and consent process.</p>
+   <a class="privacy-return" href="#about">Back to footer ↑</a>
+  </div>
+</section>
+</body>
+</html>
